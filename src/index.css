@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F6F6F6;
+  --color-brand: #DE322D;
+  --color-dark: #161616;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F0F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CCCCCC;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+/* Stodio-style pill button */
+.btn-pill-primary {
+  @apply inline-flex items-center gap-3 bg-[#161616] hover:bg-[#2A2A2A] text-white text-sm font-medium pl-6 pr-2 py-2 rounded-full transition-all duration-200 shadow-sm active:scale-95;
+}
+
+.btn-pill-primary .btn-arrow-badge {
+  @apply w-7 h-7 rounded-full bg-white text-[#161616] flex items-center justify-center transition-transform duration-200;
+}
+
+.btn-pill-primary:hover .btn-arrow-badge {
+  @apply translate-x-0.5 -translate-y-0.5;
+}
+
+.btn-pill-brand {
+  @apply inline-flex items-center gap-3 bg-[#DE322D] hover:bg-[#C7241F] text-white text-sm font-medium pl-6 pr-2 py-2 rounded-full transition-all duration-200 shadow-md active:scale-95;
+}
+
+.btn-pill-brand .btn-arrow-badge {
+  @apply w-7 h-7 rounded-full bg-white text-[#DE322D] flex items-center justify-center transition-transform duration-200;
+}
+
+.btn-pill-brand:hover .btn-arrow-badge {
+  @apply translate-x-0.5 -translate-y-0.5;
+}
+
+.btn-pill-secondary {
+  @apply inline-flex items-center gap-2.5 bg-white hover:bg-[#EFEFEF] text-[#161616] border border-[#E5E5E5] text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-200 shadow-sm active:scale-95;
+}
+
+/* Stodio tag badge (+ Define style) */
+.stodio-tag {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#ECECEC] text-[#444444] text-xs font-mono tracking-tight uppercase font-medium;
+}
+
+/* Infinite Marquee Loop */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-track-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
